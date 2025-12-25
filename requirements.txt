@@ -1,0 +1,19 @@
+fastapi
+uvicorn[standard]
+python-multipart   # if we do file uploads
+pydantic
+numpy
+
+torch 
+torchvision
+torchaudio --index-url https://download.pytorch.org/whl/cu121
+
+faster-whisper
+
+
+transformers
+accelerate
+bitsandbytes
+
+
+piper-tts
