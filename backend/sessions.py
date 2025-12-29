@@ -1,16 +1,17 @@
 from backend.engine import ConversationEngine
-
+from ai_modules.llm import LLMProvider
+import numpy as np
 class ConversationManager:
-    def __init__(self):
+    def __init__(self,llm_provider=LLMProvider.OLLAMA,llm_model=None):
         self.sessions = {}
-        self.engine = ConversationEngine()
+        self.engine = ConversationEngine(model_size="small", device="cpu")
 
     def start_session(self, client_id: str):
         session = self.engine.create_session(client_id)
         self.sessions[client_id] = session
         return session
     
-    def handle_audio(self, client_id: str, audio_chunk: bytes):
+    def handle_audio(self, client_id: str, audio_chunk):
         session = self.sessions.get(client_id)
         if not session:
             raise ValueError("Session not found")

@@ -15,5 +15,18 @@ transformers
 accelerate
 bitsandbytes
 
-
 piper-tts
+
+sounddevice
+# webrtcvad
+silero-vad
+
+#TTS ENGINE 
+gtts 
+pyttsx3
+# TTS
+edge-tts
+
+soundfile
+
+ollama
